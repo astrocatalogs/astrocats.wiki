@@ -58,9 +58,10 @@ Catalogs don't generate their own data, they collect them from various input sou
 
 <a name="developing"/>
 ## Developing a *New* Catalog
-To start developing your own catalog, start by cloning the `astrocats` framework
+To start developing your own catalog, start by [cloning the `astrocats` framework and a sample catalog (like `supernovae`)](#cloning).  It create your own catalog, it will likely be easiest to start with a copy of an existing one (e.g. `supernovae`), that you then trim down and replace with the contents appropriate for your own purposes.
 
-### Clone the Framework
+The `astrocats` framework shouldn't need any modification to work with your new catalog, but should issues occur, feel free to open an [issue](https://github.com/astrocatalogs/astrocats/issues).
+
 
 ----
 
