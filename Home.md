@@ -106,7 +106,7 @@ When a `Catalog` runs its import functions, it loads data from whatever input so
 ### Data and Dictionaries ###
 The current structure of **AstroCats** is designed around producing simple, human-readable output files --- in the form of [`json` files](https://docs.python.org/3.5/library/json.html).  The `json` standard is also especially convenient in python as it is almost identical to the basic [`dict`](https://docs.python.org/3/library/stdtypes.html#dict) data type.  For this reason, the data elements contained in each catalog `Entry` are basically just dictionaries --- with a few additional features.
 
-Some the predefined data structures **AstroCats** provides are the: `Entry`, `Error`, `Key`, `KeyCollection`, `Photometry`, `Quantity`, and `Spectrum` classes.  Each of these are subclasses of the `CatDict` superclass (defined in (astrocatalogs/astrocats/catalog/catdict.py](https://github.com/astrocatalogs/astrocats/blob/master/astrocats/catalog/catdict.py)) which we describe here.
+Some the predefined data structures **AstroCats** provides are the: `Entry`, `Error`, `Key`, `KeyCollection`, `Photometry`, `Quantity`, and `Spectrum` classes.  Each of these are subclasses of the `CatDict` superclass (defined in [astrocatalogs/astrocats/catalog/catdict.py](https://github.com/astrocatalogs/astrocats/blob/master/astrocats/catalog/catdict.py)) which we describe here.
 
 ...  
 ...  
