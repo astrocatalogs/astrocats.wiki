@@ -11,7 +11,6 @@
 * [AstroCats Framework (Code Guide)](#framework)
     * [Catalogs and Entries](#cats)
     * [Data and Dictionaries](#data)
-* []()
 
 ## Quick Reference
 
