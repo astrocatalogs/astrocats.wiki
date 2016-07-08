@@ -108,13 +108,25 @@ The current structure of **AstroCats** is designed around producing simple, huma
 
 Some the predefined data structures **AstroCats** provides are the: `Entry`, `Error`, `Key`, `KeyCollection`, `Photometry`, `Quantity`, and `Spectrum` classes.  Each of these are subclasses of the `CatDict` superclass (defined in [astrocatalogs/astrocats/catalog/catdict.py](https://github.com/astrocatalogs/astrocats/blob/master/astrocats/catalog/catdict.py)) which we describe here.
 
-`CatDict` is a wrapper around an [`OrderedDict`](https://docs.python.org/3/library/collections.html#collections.OrderedDict)---just a dictionary that preserves the order in which `key: value` pairs are added.  In the end, all of the data in a `CatDict` (and `CatDict` subclasses, e.g. `Photometry`) can be set or accessed in the normal dictionary manner:
+`CatDict` is a wrapper around an [`OrderedDict`](https://docs.python.org/3/library/collections.html#collections.OrderedDict)---just a dictionary that preserves the order in which `key: value` pairs are added.  In the end, all of the data in a `CatDict` (and `CatDict` subclasses, e.g. `Photometry`) can be set or accessed in the normal dictionary manner.  For example, consider an instance of `CatDict` (or subclass) called `cat_dict`.
 
-    >>> cat_dict = CatDict()
-    >>> cat_dict['name'] = 'An Example CatDict'
-    >>> print(cat_dict['name'])    
-    'An Example CatDict'
+```python
+> cat_dict['name'] = 'An Example CatDict'
+> print(cat_dict['name'])    
+'An Example CatDict'
+```
 
-...  
-...  
-...  
+To avoid using literals as keys for each `CatDict` class, we use predefined instances of the `Key` class (defined in [astrocatalogs/astrocats/astrocats/catalog/key.py](https://github.com/astrocatalogs/astrocats/blob/master/astrocats/catalog/key.py)).  The `Key` class is basically just a `str` (string), with some additional attributes.  Instead of using the 'name' literal, in the example above, we could use a `Key` instance as follows:
+
+```python
+> NAME_KEY = Key('name')
+> cat_dict[NAME_KEY] = 'Another Example CatDict'
+> print(cat_dict[NAME_KEY])    
+'Another Example CatDict'
+> print(cat_dict)
+{'name': 'Another Example CatDict'}
+```
+
+The purpose of the `Key` class is to provide some additional constraints for the values that they correspond to.  For example, we can require that the value corresponding to `NAME_KEY` (above) has to be a string, or is allowed to be a list of values, etc.  Consult the `Key` class documentation for specifics.
+
+`CatDict` subclasses usually have a certain, predefined set of keys which they will contain.  The `KeyCollection` class is designed to hold the set of `Key` instances, corresponding to a particular `CatDict` subclass.  For example, the `Photometry` `CatDict`-subclass (defined in [astrocatalogs/astrocats/astrocats/catalog/photometry.py](https://github.com/astrocatalogs/astrocats/blob/master/astrocats/catalog/photometry.py)), will have keys like 'telescope', 'magnitude', 'time', etc.  These are all stored in the `PHOTOMETRY` `KeyCollection`-subclass (defined in the same file).  The above example keys can then be accessed via: {`PHOTOMETRY.TELESCOPE`, `PHOTOMETRY.MAGNITUDE`, `PHOTOMETRY.TIME`}, and those `Key`s can also be used to enforce that the data values are of the appropriate types.
