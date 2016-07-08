@@ -2,14 +2,22 @@
 
 **AstroCats** is a python package which enables astronomers to construct their own curated, dynamic and open-source catalogs of astronomical data.  The project uses a simple and light-weight framework to minimize the distance and difficulty between obtaining or constructing data, and making it easily available for the community.
 
+## Contents
+
+* [Installation / Getting Started](#installation)
+* [AstroCats Framework (Code Guide)](#framework)
+* []()
+
 ## Quick Reference
 
-* [Introduction](https://github.com/astrocatalogs/astrocats/blob/master/README.md): The top level README file,
+* [Introduction ](https://github.com/astrocatalogs/astrocats/blob/master/README.md): The top level README file,
 * [Release Notes](https://github.com/astrocatalogs/astrocats/blob/master/CHANGES.md): `CHANGES.md` release notes and to-do items,
 * [Development Notes](https://github.com/astrocatalogs/astrocats/blob/master/DEVELOP.md): `DEVELOP.md` internal development specifications.
 
+
 ---
 
+<a name="installation"/>
 ## Installing **AstroCats** or an Existing **AstroCats** Catalog.
 
 ### Getting the Source
@@ -34,5 +42,44 @@ To start developing your own catalog, start by cloning the `astrocats` framework
 
 ----
 
-## The AstroCats Framework
+<a name="framework"/>
+## The AstroCats Framework (Code Guide)
 
+The `root` directory (`'astrocatalogs'` if you've preserved the git repository name), contains a set of boilerplate files (e.g. the `README.md`) in addition to the primary `astrocats` directory---where all of the core source code lives.  That's primarily what we'll be discussing here.  Also in the `astrocats` directory are any installed catalogs, like the `'supernovae'` catalog.  With the `supernovae` catalog installed, the directory should look like the following, where we've added brief descriptions:
+
+    astrocats/             # primary code directory
+        catalog/           # Template/framework classes for all catalogs
+            tasks/         # individual jobs to perform during import
+                [...]
+            utils/         # general purpose utility functions
+                [...]
+            __init__.py
+            catalog.py     # The top-level container class for each catalog
+            catdict.py     # The bottom-level container class for data
+            entry.py       # Class for a single catalog 'entry'
+            [...]
+            key.py         # class for data names and specifications
+            [...]
+            task.py        # class to manage import jobs (from `tasks/`)
+        supernovae/        # the Supernovae-catalog-specific code
+            [...] 
+        __init__.py        # Initializes module, checks configuration file
+        __main__.py
+        main.py            # Primary entry point for all catalogs/operations
+        README.md
+
+**AstroCats** provides a set of general python classes (in the `catalog/` directory) for implementing each individual catalog.  Each catalog uses a top-level `Catalog` class (in `catalog.py`) which will manage the entire data-catalog, and all of its 'entries'.  Each of those 'entries' are represented by an `Entry` class.  The actual data (e.g. photometry, spectra, etc) are contained in additional, special-purpose classes stored within those entries.
+
+### Catalogs and Entries ###
+
+In the case of the `supernovae` catalog, the `Catalog` class is called `SupernovaCatalog` (contained in `supernovae/supernovacatalog`).  `SupernovaCatalog` is a subclass of the general `Catalog` super-class (in `astrocats/catalog/catalog`) --- meaning that it 'inherits' all of the built-in methods of the `Catalog` superclass.  Additional functionality for the supernovae catalog is created by adding methods to the `SupernovaCatalog`, or possibly 'overriding' existing methods.
+
+The purpose of the `Catalog` classes (e.g. `SupernovaCatalog`) is to import, process and manage data representing each element of the catalog called an 'entry'.  'Entries' are structured in a similar way to the catalogs.  There is an `Entry` superclass (defined in `astrocats/catalog/entry.py`) which defines their general functionality.  The `supernovae` project contains a subclass of that called `Supernova` (in `supernovae/supernova.py`).  `Supernova` inherits and expands on the functionality of the `Entry` class.
+
+When a `Catalog` runs its import functions, it loads data from whatever input sources are used into `Entry` instances.  After processing and cleaning that data, each `Entry` is saved to its own output file.  Additionally, a final output catalog is created containing all entries which can be easily presented online or analyzed programatically.
+
+### Data and Dictionaries ###
+
+...  
+...  
+...  
