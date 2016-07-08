@@ -2,9 +2,9 @@
 
 ## Resources
 
-* [Introduction](astrocatalogs/astrocats/README.md)
-* [Release Notes](astrocatalogs/astrocats/CHANGES.md)
-* [Development Notes](astrocatalogs/astrocats/DEVELOP.md)
+* [Introduction](https://github.com/astrocatalogs/astrocats/blob/master/README.md): The top level README file,
+* [Release Notes](https://github.com/astrocatalogs/astrocats/blob/master/CHANGES.md): `CHANGES.md` release notes and to-do items,
+* [Development Notes](https://github.com/astrocatalogs/astrocats/blob/master/DEVELOP.md): `DEVELOP.md` internal development specifications.
 
 ## Installing **AstroCats** or an Existing **AstroCats** Catalog.
 
