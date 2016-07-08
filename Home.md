@@ -32,7 +32,21 @@ git clone git@github.com:astrocatalogs/supernovae.git
 ```
 The `astrocats` package provides the framework for any and all catalogs, while each individual catalog placed in the `astrocats` directory (e.g. `astrocats/supernovae`) contains the code specific for importing, processing and analyzing the particular target data.
 
-### Getting the Data
+### Running (Getting the Data)
+Currently, the sole entry point for running/generating catalogs is running the overall `astrocats` package as a module.  For example, to get a list of parameters, cd to the `ROOT` directory (produced during the `git clone` of `astrocats`), and run:
+
+```
+python -m astrocats --help
+```
+
+The `python -m` runs the package as a module, `astrocats` is the name of the module, and the `--help` (or `-h`) prints the help information.
+
+When running the `astrocats` module, the code looks for a specific catalog to run - and additional 'subcommands' and arguments are passed to that catalog.  For example, to run the 'import' functions of the `supernovae` catalog:
+
+```
+python -m astrocats supernovae import [--help]
+```
+
 Catalogs don't generate their own data, they collect them from various input sources, process them, and then generate convenient output files.  The input data sources are generally contained in separate 'input' data repositories.  These repositories are downloaded by each catalogs import scripts.
 
 ## Developing a *New* Catalog
