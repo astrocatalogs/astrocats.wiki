@@ -11,6 +11,8 @@
 * [AstroCats Framework (Code Guide)](#framework)
     * [Catalogs and Entries](#cats)
     * [Data and Dictionaries](#data)
+* [Getting Help](#help)
+    * [Join our Slack Chat](#chat)
 
 ## Quick Reference
 
@@ -133,3 +135,9 @@ To avoid using literals as keys for each `CatDict` class, we use predefined inst
 The purpose of the `Key` class is to provide some additional constraints for the values that they correspond to.  For example, we can require that the value corresponding to `NAME_KEY` (above) has to be a string, or is allowed to be a list of values, etc.  Consult the `Key` class documentation for specifics.
 
 The subclasses of `CatDict` usually have a certain, predefined set of keys which they will contain.  The `KeyCollection` class is designed to hold the set of `Key` instances, corresponding to a particular `CatDict` subclass.  For example, the `Photometry` `CatDict`-subclass (defined in [astrocatalogs/astrocats/astrocats/catalog/photometry.py](https://github.com/astrocatalogs/astrocats/blob/master/astrocats/catalog/photometry.py)), will have keys like 'telescope', 'magnitude', 'time', etc.  These are all stored in the `PHOTOMETRY` `KeyCollection`-subclass (defined in the same file).  The above example keys can then be accessed via: {`PHOTOMETRY.TELESCOPE`, `PHOTOMETRY.MAGNITUDE`, `PHOTOMETRY.TIME`}, and those `Key`s can also be used to enforce that the data values are of the appropriate types.
+
+<a name="help"/>
+## Getting Help
+<a name="chat"/>
+### Join Our Slack Chat
+We have a Slack Chat set up for discussing issues related to installing, using, and modifying AstroCats called [AstroChats](https://astrochats.slack.com/messages/general/). Feel free to join us and ask your questions!
