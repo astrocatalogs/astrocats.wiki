@@ -57,7 +57,7 @@ Catalogs don't generate their own data, they collect them from various input sou
 
 <a name="developing"/>
 ## Developing a *New* Catalog
-To start developing your own catalog, start by [cloning the `astrocats` framework and a sample catalog (like `supernovae`)](#cloning).  It create your own catalog, it will likely be easiest to start with a copy of an existing one (e.g. `supernovae`), that you then trim down and replace with the contents appropriate for your own purposes.
+To start developing your own catalog, start by [cloning the `astrocats` framework and a sample catalog (like `supernovae`)](#cloning).  If you want to create your own catalog, it will likely be easiest to start with a copy of an existing one (e.g. `supernovae`), that you then trim down and replace with the contents appropriate for your own purposes.
 
 The `astrocats` framework shouldn't need any modification to work with your new catalog, but should issues occur, feel free to open an [issue](https://github.com/astrocatalogs/astrocats/issues).
 
@@ -67,7 +67,7 @@ The `astrocats` framework shouldn't need any modification to work with your new 
 <a name="framework"/>
 ## The AstroCats Framework (Code Guide)
 
-The `root` directory (`'astrocatalogs'` if you've preserved the git repository name), contains a set of boilerplate files (e.g. the `README.md`) in addition to the primary `astrocats` directory---where all of the core source code lives.  That's primarily what we'll be discussing here.  Also in the `astrocats` directory are any installed catalogs, like the `'supernovae'` catalog.  With the `supernovae` catalog installed, the directory should look like the following, where we've added brief descriptions:
+The `root` directory (`'astrocats'` if you've preserved the git repository name), contains a set of boilerplate files (e.g. the `README.md`) in addition to the primary `astrocats` directory---where all of the core source code lives.  That's primarily what we'll be discussing here.  Also in the `astrocats` directory are any installed catalogs, like the `'supernovae'` catalog.  With the `supernovae` catalog installed, the directory should look like the following, where we've added brief descriptions:
 
     astrocats/             # primary code directory
         catalog/           # Template/framework classes for all catalogs
@@ -76,6 +76,8 @@ The `root` directory (`'astrocatalogs'` if you've preserved the git repository n
             utils/         # general purpose utility functions
                 [...]
             __init__.py
+            __main__.py
+            main.py        # Primary entry point for the Catalog superclass
             catalog.py     # The top-level container class for each catalog
             catdict.py     # The bottom-level container class for data
             entry.py       # Class for a single catalog 'entry'
@@ -84,7 +86,9 @@ The `root` directory (`'astrocatalogs'` if you've preserved the git repository n
             [...]
             task.py        # class to manage import jobs (from `tasks/`)
         supernovae/        # the Supernovae-catalog-specific code
-            [...] 
+            [...]
+        [...]/             # code belonging to other catalogs
+            [...]
         __init__.py        # Initializes module, checks configuration file
         __main__.py
         main.py            # Primary entry point for all catalogs/operations
