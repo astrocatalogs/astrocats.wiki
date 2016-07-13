@@ -11,6 +11,7 @@
 * [AstroCats Framework (Code Guide)](#framework)
     * [Catalogs and Entries](#cats)
     * [Data and Dictionaries](#data)
+    * [Tasks and Importing](#tasks)
 * [Getting Help](#help)
     * [Join our Slack Chat](#chat)
 
@@ -135,6 +136,20 @@ To avoid using literals as keys for each `CatDict` class, we use predefined inst
 The purpose of the `Key` class is to provide some additional constraints for the values that they correspond to.  For example, we can require that the value corresponding to `NAME_KEY` (above) has to be a string, or is allowed to be a list of values, etc.  Consult the `Key` class documentation for specifics.
 
 The subclasses of `CatDict` usually have a certain, predefined set of keys which they will contain.  The `KeyCollection` class is designed to hold the set of `Key` instances, corresponding to a particular `CatDict` subclass.  For example, the `Photometry` `CatDict`-subclass (defined in [astrocatalogs/astrocats/astrocats/catalog/photometry.py](https://github.com/astrocatalogs/astrocats/blob/master/astrocats/catalog/photometry.py)), will have keys like 'telescope', 'magnitude', 'time', etc.  These are all stored in the `PHOTOMETRY` `KeyCollection`-subclass (defined in the same file).  The above example keys can then be accessed via: {`PHOTOMETRY.TELESCOPE`, `PHOTOMETRY.MAGNITUDE`, `PHOTOMETRY.TIME`}, and those `Key`s can also be used to enforce that the data values are of the appropriate types.
+
+<a name="tasks"/>
+### Tasks and Importing
+One of the primary jobs of the `Catalog` class is to import the sources of catalog data and generating the output `json` data files that constitute the produced catalog.  The 'entry-point' (location in the code where the program/catalog is executed) for each catalog is the 'main.py' file in each Catalog's directory (e.g. [`astrocats/catalog/main.py`](https://github.com/astrocatalogs/astrocats/blob/master/astrocats/catalog/main.py)).  This file provides a `main(...)` function which actually initializes the `Catalog` (or sub-class) and chooses what operations to perform.  The operations are handled via 'subcommands' which are parsed using the [`argparse`](https://docs.python.org/3/library/argparse.html) module, inside the 'main.py' file.
+
+The fundamental 'subcommand' for each catalog is 'import' in which the catalog data in downloaded, processes, and converted to output format.  When the 'import' subcommand is run, the `Catalog.import_data()` method is executed.  `import_data()` is then in charge of running a series of individual 'tasks' --- each of which represents a single or group of associated data sources.
+
+***FIX: ADD MORE HERE***
+
+
+#### Notes on Writing Task Methods
+* An individual `task` should include a set of data/entries which are naturally grouped together.  Usually that will be based on the source/format of the data.  The task should only include as much data as the user would want to import all-together (i.e. a single task method is the smallest unit of import).
+* Each task function **should include documentation describing the structure of the (expected) data** and some basic checks to make sure that the received (e.g. downloaded) data meets those expectations.
+
 
 <a name="help"/>
 ## Getting Help
