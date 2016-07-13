@@ -149,7 +149,7 @@ The fundamental 'subcommand' for each catalog is 'import' in which the catalog d
 #### Notes on Writing Task Methods
 * An individual `task` should include a set of data/entries which are naturally grouped together.  Usually that will be based on the source/format of the data.  The task should only include as much data as the user would want to import all-together (i.e. a single task method is the smallest unit of import).
 * Each task function **should include documentation describing the structure of the (expected) data** and some basic checks to make sure that the received (e.g. downloaded) data meets those expectations.
-
+* Each task function **should include documentation describing how the input data is being parsed / processed**.
 
 <a name="help"/>
 ## Getting Help
