@@ -50,6 +50,16 @@ python -m astrocats --help
 
 The `python -m` runs the package as a module, `astrocats` is the name of the module, and the `--help` (or `-h`) prints the help information.
 
+#### Setup / Configuration
+Currently, AstroCats is *not* installed before use (e.g. using a `setup.py` script).  Instead it is simply run locally as a "module".  To perform some basic configuration for `astrocats` to run, you need to run the `setup` subcommand to start out:
+
+```
+python -m astrocats setup
+```
+
+#### Running a specific catalog
+This creates a `~/.config/astrocats/` directory and `astrocatsrc` configuration file inside of it with some basic default settings.
+
 When running the `astrocats` module, the code looks for a specific catalog to run - and additional 'subcommands' and arguments are passed to that catalog.  For example, to run the 'import' functions of the `supernovae` catalog:
 
 ```
