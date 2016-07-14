@@ -4,6 +4,18 @@ This guide walks you through the creation of a new catalog using the **AstroCats
 
 To create your own Catalog:
 * [1) Download:](#clone) Clone the **AstroCats** source code and an existing Catalog to use as a template.
-* [2) Create a new directory for your catalog and copy the existing catalog code into it.](#personalize)
-* [3) Write import 'tasks'] to assemble your catalog's data.
-* [4) Create template HTML files] which we'll use to generate your catalog's webpage.
+* [2) Personalize:](#personalize) Create a new directory for your catalog and copy the existing catalog code into it.
+* [3) Import:](#import) Write functions to assemble your catalog's data.
+* [4) Decorate:](#decorate) Design template HTML files which we'll use to generate your catalog's webpage.
+
+<a name='clone'>
+## 1) Download: Clone the Source ##
+
+<a name='personalize'>
+## 2) Personalize: Create your Catalog directory ##
+
+<a name='import'>
+## 3) Import: Write functions to import your data ##
+
+<a name='decorate'>
+## 4) Decorate: Design template HTML files for your webpage ##
