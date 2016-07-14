@@ -72,7 +72,7 @@ To start developing your own catalog, start by [cloning the `astrocats` framewor
 
 The `astrocats` framework shouldn't need any modification to work with your new catalog, but should issues occur, feel free to open an [issue](https://github.com/astrocatalogs/astrocats/issues).
 
-For more information, visit our complete [Catalog Creation Guide|CatalogCreationGuide].
+For more information, visit our complete [Catalog Creation Guide|Catalog-Creation-Guide].
 
 ----
 
