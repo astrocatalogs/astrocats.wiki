@@ -37,8 +37,8 @@ python -m astrocats supernovae import --tasks test
 ## 2) Personalize: Create your Catalog Structure ##
 Now that the framework is in place, and runs, we can start creating a new catalog.
 
-#### 2.1) Create a new directory for your catalog as a sibling to the `astrocats/catalog` and `astrocats/supernovae` directories.
-Create a file/directory structure which mimics that of the `supernovae` (or other sample catalog) submodule, copying over the core python files to create a [[file-structure which looks like this|catalog-file-structure]].  The linked example shows which files and directories need to be copied/created using the example of an `animals` catalog.  We'll keep referring to this `animals` project and file-structure for convenience.
+#### 2.1) Create a new directory for your catalog.
+The new directory should be a sibling to the `astrocats/catalog` and `astrocats/supernovae` directories.  Create a file/directory structure which mimics that of the `supernovae` (or other sample catalog) submodule, copying over the core python files to create a [[file-structure that looks like this|catalog-file-structure]].  The linked example shows which files and directories need to be copied/created using the example of an `animals` catalog.  We'll keep referring to this `animals` project and file-structure for convenience.
 
 #### 2.2) Create git repositories for your catalog.
 Like everything else in life, your new catalog directory should be a git repository.  The [[sample file-structure from above|catalog-file-structure]] shows that also some of the subdirectories should be their own repositories.  The purpose of these is to version-track and conveniently store some of the actual data associated with your catalog.  This will make it easy to revert to previous versions of the data in addition to the source code, in addition to providing a convenient framework for others to download and keep up-to-date with that data.
