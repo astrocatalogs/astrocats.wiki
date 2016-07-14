@@ -11,23 +11,34 @@ To create your own Catalog:
 <a name='clone'>
 ## 1) Download: Clone the Source ##
 For details see the [['Cloning' section of the AstroCats Overview page|AstroCats-Overview#cloning]].
-Start by cloning the `astrocats` framework package, that each particular catalog builds on
+
+#### 1.1) Clone the `astrocats` framework package:  
 ```
 git clone git@github.com:astrocatalogs/astrocats.git
 ```
-Move into the `astrocats` directory, and then clone the desired existing catalog---for example, the [Open Supernova Catalog](https://github.com/astrocatalogs/supernovae):
+
+#### 1.2) Test the `astrocats.catalog` package: 
 ```
 cd astrocats
-git clone git@github.com:astrocatalogs/supernovae.git
+python -m astrocats catalog import
 ```
-The `astrocats` package provides the framework for any and all catalogs, while each individual catalog placed in the `astrocats` directory (e.g. `astrocats/supernovae`) contains the code specific for importing, processing and analyzing the particular target data.
 
-Note that the current structure of the code does not support 'installation' (e.g. using a `setup.py`) script, and instead relies on maintaining a proper (and **static**) python module file-structure.  This means that certain directories (like individual catalogs) need to remain in the correct places relative to the overall `astrocats` directory.
+#### 1.3) Clone a sample catalog (e.g. the [Open Supernova Catalog](https://github.com/astrocatalogs/supernovae)) into the `astrocats` package:
+```
+git clone git@github.com:astrocatalogs/supernovae.git astrocats/supernovae
+```
 
-Before creating your own catalog, try to run 
+#### 1.4) Test the sample catalog:
+```
+python -m astrocats supernovae import --tasks test
+```
 
 <a name='personalize'>
-## 2) Personalize: Create your Catalog directory ##
+## 2) Personalize: Create your Catalog Structure ##
+Now that the framework is in place, and runs, we can start creating a new catalog.
+
+#### 2.1) Create a new directory for your catalog as a sibling to the `astrocats/catalog` and `astrocats/supernovae` directories.
+Create a file/directory structure which mimics that of the `supernovae` (or other sample catalog) submodule, copying over the core python files to create a [[file-structure which looks like this|catalog-file-structure]].  The linked example shows which files and directories need to be copied/created using the example of an `animals` catalog.
 
 <a name='import'>
 ## 3) Import: Write functions to import your data ##
