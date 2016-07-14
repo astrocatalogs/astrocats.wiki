@@ -1,3 +1,4 @@
 # AstroCatalogs wiki #
 
-* For a summary of **AstroCats**, getting-started using it, and the code structure: visit the [[AstroCats Overview|astrocats-overview]]
+* [[AstroCats Overview: For a summary of **AstroCats**, the code, and getting-started|astrocats-overview]]
+* [[Catalog Creation Guide: For instructions on creating your own **AstroCats** catalog|Catalog-Creation-Guide]]
