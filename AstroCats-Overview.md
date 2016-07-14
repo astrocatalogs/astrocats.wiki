@@ -23,7 +23,7 @@
 ---
 
 <a name="installation"/>
-## Installing **AstroCats** or an Existing **AstroCats** Catalog.
+## Getting Started: Installing **AstroCats** or an Existing **AstroCats** Catalog.
 
 <a name="cloning"/>
 ### Getting the Source
