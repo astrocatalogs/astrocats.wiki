@@ -55,6 +55,15 @@ Currently, AstroCats is *not* installed before use (e.g. using a `setup.py` scri
 python -m astrocats setup
 ```
 
+#### Testing the Framework
+Even though the `astrocats/catalog` submodule is only a *framework* for building individual catalogs (and no real astronomical data), it still has some of the basic routines which catalogs use with real data.  Things are configured so that the `catalog` submodule can itself be run as a test of the framework.  (Currently, this is inplace of having any proper `nosetests` or `unittests`).  This is a good way to test out the package.  Trying running `import` on the `catalog` package:
+
+```
+python -m astrocats catalog import
+```
+
+That should produce a lot of diagnostic output, and run to completion without any errors.
+
 #### Running a specific catalog
 This creates a `~/.config/astrocats/` directory and `astrocatsrc` configuration file inside of it with some basic default settings.
 
