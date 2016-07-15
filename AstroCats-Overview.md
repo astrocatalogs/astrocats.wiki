@@ -199,8 +199,7 @@ The key for the entire task entry is the **name** of the task.  When the task is
 
 The purpose of the `"priority"` parameter is primarily two-fold:
 * i) To ensure that certain tasks always run before or after others.  For example, the 'processing' type meta-tasks like `"merge_duplicates"` should always run after *all* of the actual data-collection tasks.
-* ii) To maintain a deterministic execution order for reproducibility and testing purposes.
-
+* ii) To maintain a deterministic execution order for reproducibility and testing purposes.  This also allows for the `--min-task-priority` and `--max-task-priority` command-line arguments when running `import` (e.g. `python -m astrocats supernovae import --min-task-priority 10`) which set only tasks above or below (respectively) a certain priority number to be run.
 
 ***FIX: ADD MORE HERE***
 
