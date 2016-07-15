@@ -159,21 +159,47 @@ The subclasses of `CatDict` usually have a certain, predefined set of keys which
 ### Tasks and Importing
 One of the primary jobs of the `Catalog` class is to import the sources of catalog data and generating the output `json` data files that constitute the produced catalog.  The 'entry-point' (location in the code where the program/catalog is executed) for each catalog is the 'main.py' file in each Catalog's directory (e.g. [`astrocats/catalog/main.py`](https://github.com/astrocatalogs/astrocats/blob/master/astrocats/catalog/main.py)).  This file provides a `main(...)` function which actually initializes the `Catalog` (or sub-class) and chooses what operations to perform.  The operations are handled via 'subcommands' which are parsed using the [`argparse`](https://docs.python.org/3/library/argparse.html) module, inside the 'main.py' file.
 
-The fundamental 'subcommand' for each catalog is 'import' in which the catalog data in downloaded, processes, and converted to output format.  When the 'import' subcommand is run, the `Catalog.import_data()` method is executed.  `import_data()` is then in charge of running a series of individual 'tasks' --- each of which represents a single or group of associated data sources.  The list of all tasks (for each catalog) is stored (manually) in the `input/tasks.json` file.  Each task entry is in the following format:
+The fundamental 'subcommand' for each catalog is 'import' in which the catalog data in downloaded, processes, and converted to output format.  When the 'import' subcommand is run, the `Catalog.import_data()` method is executed.  `import_data()` is then in charge of running a series of individual 'tasks' --- each of which represents a single or group of associated data sources.  The list of all tasks (for each catalog) is stored (manually) in the `input/tasks.json` file.  Each task entry is in the following format.
 
+**Sample `task.json` entry:**
 ```json
-`"nice_name"`: "%pre McConnell & Ma 2013",
-"active": true,
-"update": false,
-        "module": "blackholes.tasks.mcconnell_ma",
-        "function": "do_mcconnell_ma",
-        "repo": "output/massive",
-        "priority": 10
+"ucb_photo": {
+    "nice_name": "%pre UCB photometry",
+    "active": true,
+    "update": false,
+    "archived": true,
+    "module": "supernovae.tasks.berkeley",
+    "function": "do_ucb_photo",
+    "groups": ["photometry"],
+    "repo": "input/sne-external",
+    "priority": 12
+},
+```
 
-This input file includes the location of the script (`"module"`), the function to run, naming information, where cached-/meta- data should be stored (the `"repo"` parameter)
+(This example is from the `supernovae` catalog.)
 
+The key for the entire task entry is the **name** of the task.  When the task is called from the command line, this string is what will be passed.  The `"nice_name"` parameter is what will be printed in the log (or to the terminal) while the task is running.  The rest of the parameters determine how the task is run are described below.  For a detailed discussion of the task entries, and the `Task` class, see the [[Task Documentation **FIX: ADD DOCS**]].
 
+**Description of task-entry parameters:**
+```
+"active" : bool, optional (default = 'true')
+"update": bool, optional (default = 'false')
+"archived": bool, optional (default = 'false')
+"module": str,
+    This is the path to the submodule containing the function to run for this task.  The path is relative to the `astrocats` directory.
+"function": str,
+    Name of the function to run for this task.  Must exist in the `"module"` file.
+"groups": list of str,
+    Groups of tasks that this one belongs to.  Allows for selective execution of certain, grouped tasks.
+"repo": str,
+    The data-repository in which cached and/or meta-data should be stored.  This should always be one of the 'input' data repositories.
+"priority": int,
+    A number determining the order in which tasks are run.  The ordering scheme is the same as array/list indexing in python, e.g. `[0, 1, 2, ..., 20, ... -11, -10, ..., -1]`, i.e. positive numbers low to high, then negative numbers high to low.
+```
 
+The purpose of the `"priority"` parameter is primarily two-fold:
+* i) To ensure that certain tasks always run before or after others.  For example, the 'processing' type meta-tasks like `"merge_duplicates"` should always run after *all* of the actual data-collection tasks.
+* ii) To maintain a deterministic execution order for reproducibility and testing purposes.
 
 
 ***FIX: ADD MORE HERE***
