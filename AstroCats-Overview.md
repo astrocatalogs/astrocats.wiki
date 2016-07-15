@@ -159,7 +159,22 @@ The subclasses of `CatDict` usually have a certain, predefined set of keys which
 ### Tasks and Importing
 One of the primary jobs of the `Catalog` class is to import the sources of catalog data and generating the output `json` data files that constitute the produced catalog.  The 'entry-point' (location in the code where the program/catalog is executed) for each catalog is the 'main.py' file in each Catalog's directory (e.g. [`astrocats/catalog/main.py`](https://github.com/astrocatalogs/astrocats/blob/master/astrocats/catalog/main.py)).  This file provides a `main(...)` function which actually initializes the `Catalog` (or sub-class) and chooses what operations to perform.  The operations are handled via 'subcommands' which are parsed using the [`argparse`](https://docs.python.org/3/library/argparse.html) module, inside the 'main.py' file.
 
-The fundamental 'subcommand' for each catalog is 'import' in which the catalog data in downloaded, processes, and converted to output format.  When the 'import' subcommand is run, the `Catalog.import_data()` method is executed.  `import_data()` is then in charge of running a series of individual 'tasks' --- each of which represents a single or group of associated data sources.
+The fundamental 'subcommand' for each catalog is 'import' in which the catalog data in downloaded, processes, and converted to output format.  When the 'import' subcommand is run, the `Catalog.import_data()` method is executed.  `import_data()` is then in charge of running a series of individual 'tasks' --- each of which represents a single or group of associated data sources.  The list of all tasks (for each catalog) is stored (manually) in the `input/tasks.json` file.  Each task entry is in the following format:
+
+```json
+`"nice_name"`: "%pre McConnell & Ma 2013",
+"active": true,
+"update": false,
+        "module": "blackholes.tasks.mcconnell_ma",
+        "function": "do_mcconnell_ma",
+        "repo": "output/massive",
+        "priority": 10
+
+This input file includes the location of the script (`"module"`), the function to run, naming information, where cached-/meta- data should be stored (the `"repo"` parameter)
+
+
+
+
 
 ***FIX: ADD MORE HERE***
 
