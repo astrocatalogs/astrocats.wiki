@@ -30,7 +30,7 @@ git clone git@github.com:astrocatalogs/supernovae.git astrocats/supernovae
 
 #### 1.4) Test the sample catalog:
 ```
-python -m astrocats supernovae import --tasks test
+python -m astrocats supernovae import --tasks internal
 ```
 
 <a name='personalize'>
