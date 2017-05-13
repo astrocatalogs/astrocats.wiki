@@ -128,7 +128,19 @@ The `root` directory (`'astrocats'` if you've preserved the git repository name)
 
 In the case of the `supernovae` catalog, the `Catalog` class is called `SupernovaCatalog` (contained in `supernovae/supernovacatalog`).  `SupernovaCatalog` is a subclass of the general `Catalog` super-class (in `astrocats/catalog/catalog`) --- meaning that it 'inherits' all of the built-in methods of the `Catalog` superclass.  Additional functionality for the supernovae catalog is created by adding methods to the `SupernovaCatalog`, or possibly 'overriding' existing methods.
 
-The purpose of the `Catalog` classes (e.g. `SupernovaCatalog`) is to import, process and manage data representing each element of the catalog called an 'entry'.  'Entries' are structured in a similar way to the catalogs.  There is an `Entry` superclass (defined in `astrocats/catalog/entry.py`) which defines their general functionality.  The `supernovae` project contains a subclass of that called `Supernova` (in `supernovae/supernova.py`).  `Supernova` inherits and expands on the functionality of the `Entry` class.
+The purpose of the `Catalog` classes (e.g. `SupernovaCatalog`) is to import, process and manage data representing 
+each internal element of the catalog.  Inside the `Catalog` class are the subclasses `PATHS`, for storing/accessing file structure information (e.g. where to find the repositories for storing data), and `SCHEMA`, which manages the `json` formatting specifications for each catalog.
+
+    class Catalog:
+        class PATHS:
+            def get_all_repo_folders()
+            def get_repo_input_folders()
+            ...
+        class SCHEMA:
+            HASH
+            URL
+
+Each catalog element is called an 'entry'.  'Entries' are structured in a similar way to the catalogs.  There is an `Entry` superclass (defined in `astrocats/catalog/entry.py`) which defines their general functionality.  The `supernovae` project contains a subclass of that called `Supernova` (in `supernovae/supernova.py`).  `Supernova` inherits and expands on the functionality of the `Entry` class.
 
 When a `Catalog` runs its import functions, it loads data from whatever input sources are used into `Entry` instances.  After processing and cleaning that data, each `Entry` is saved to its own output file.  Additionally, a final output catalog is created containing all entries which can be easily presented online or analyzed programatically.
 
