@@ -9,6 +9,7 @@ To create your own Catalog:
 * [4) Decorate:](#decorate) Design template HTML files which we'll use to generate your catalog's webpage.
 
 <a name='clone'>
+
 ## 1) Download: Clone the Source ##
 For details see the [['Cloning' section of the AstroCats Overview page|AstroCats-Overview#cloning]].
 
@@ -34,6 +35,7 @@ python -m astrocats supernovae import --tasks internal
 ```
 
 <a name='personalize'>
+
 ## 2) Personalize: Create your Catalog Structure ##
 Now that the framework is in place, and runs, we can start creating a new catalog.
 
@@ -46,6 +48,7 @@ Like everything else in life, your new catalog directory should be a git reposit
 Your repositories can have any name, it would be good if your primary catalog repository (e.g. `animals`) had the same name as its directory in the file-structure you create.  This will also be the 'subcommand' used to run/interact-with your catalog.  The data repositories (e.g. `internal` which lives in `animals/input/internal/`) can similarly have any name, but something like `animals_input_internal` would be nice and descriptive.  The `animals/input/repos.json` file will include the names of your data repositories.  This list of names is required to both find the appropriate input/output directories, and to automatically clone/pull/push the associated data.
 
 <a name='import'>
+
 ## 3) Import: Write functions to import your data ##
 
 <a name='decorate'>
