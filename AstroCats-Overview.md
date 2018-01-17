@@ -236,4 +236,4 @@ The purpose of the `"priority"` parameter is primarily two-fold:
 <a name="chat"/>
 
 ### Join Our Slack Chat
-We have a Slack Chat set up for discussing issues related to installing, using, and modifying AstroCats called [AstroChats](https://astrochats.slack.com/messages/general/). Feel free to join us and ask your questions!
+We have a [Slack Chat](https://slack.astrocats.space) set up for discussing issues related to installing, using, and modifying AstroCats. Feel free to join us and ask your questions!
