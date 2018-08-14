@@ -31,12 +31,12 @@
 ### Getting the Source
 Start by cloning the `astrocats` framework package, that each particular catalog builds on:
 ```
-git clone git@github.com:astrocatalogs/astrocats.git
+git clone https://github.com/astrocatalogs/astrocats.git
 ```
 Move into the `astrocats` directory, and then clone the desired existing catalog---for example, the [Open Supernova Catalog](https://github.com/astrocatalogs/supernovae):
 ```
 cd astrocats
-git clone git@github.com:astrocatalogs/supernovae.git
+git clone https://github.com/astrocatalogs/supernovae.git
 ```
 The `astrocats` package provides the framework for any and all catalogs, while each individual catalog placed in the `astrocats` directory (e.g. `astrocats/supernovae`) contains the code specific for importing, processing and analyzing the particular target data.
 
